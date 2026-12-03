@@ -14,7 +14,14 @@ app.secret_key = 'super_secret_key'
 
 # --- 1. MONGODB CONNECTION ---
 MONGO_URI = os.environ.get('MONGO_URI')
-client = MongoClient(MONGO_URI, tlsCAFile=certifi.where())
+mongo_kwargs = {}
+if MONGO_URI and ('mongodb+srv://' in MONGO_URI or 'tls=true' in MONGO_URI.lower() or 'ssl=true' in MONGO_URI.lower()):
+    mongo_kwargs['tlsCAFile'] = certifi.where()
+elif not MONGO_URI:
+    # Fail fast in local dev when MONGO_URI is unset so the page can fall back cleanly
+    mongo_kwargs['serverSelectionTimeoutMS'] = 2000
+
+client = MongoClient(MONGO_URI, **mongo_kwargs)
 db = client['portfolio_db']
 
 certificates_col = db['certificates']
@@ -65,7 +72,15 @@ def index():
                                drive_link=drive_link,
                                github_link=github_link)
     except Exception as e:
-        return f"<h1 style='color:red'>Database Error:</h1><p>{e}</p>"
+        print(f"Database Warning (using fallback data): {e}")
+        return render_template('index.html',
+                               certificates=[],
+                               projects=[],
+                               internships=[],
+                               visitors=0,
+                               resume_url='#',
+                               drive_link='#',
+                               github_link='https://github.com/Sivaraj-T-hash?tab=repositories')
 
 
 @app.route('/admin')

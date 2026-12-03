@@ -1259,6 +1259,114 @@ section,
   }
 }
 
+.about .content-wrapper .skills-showcase .skills-categories {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.about .content-wrapper .skills-showcase .skill-category .category-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--heading-color);
+  margin-bottom: 16px;
+}
+
+.about .content-wrapper .skills-showcase .skill-category .category-title i {
+  color: var(--accent-color);
+  font-size: 16px;
+}
+
+.about .content-wrapper .skills-showcase .skill-logo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 16px;
+}
+
+.about .content-wrapper .skills-showcase .skill-logo-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px 12px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--surface-color), transparent 35%);
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 88%);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+  cursor: default;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    background 0.35s ease;
+}
+
+.about .content-wrapper .skills-showcase .skill-logo-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--accent-color), transparent 82%), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.about .content-wrapper .skills-showcase .skill-logo-card:hover {
+  transform: translateY(-6px) scale(1.03);
+  border-color: color-mix(in srgb, var(--accent-color), transparent 35%);
+  box-shadow: 0 12px 28px color-mix(in srgb, var(--accent-color), transparent 80%);
+  background: color-mix(in srgb, var(--surface-color), transparent 15%);
+}
+
+.about .content-wrapper .skills-showcase .skill-logo-card:hover::before {
+  opacity: 1;
+}
+
+.about .content-wrapper .skills-showcase .skill-logo-card .logo-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 38px;
+  line-height: 1;
+  animation: skillFloat 3.6s ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+
+.about .content-wrapper .skills-showcase .skill-logo-card:hover .logo-wrap {
+  transform: scale(1.18) rotate(-4deg);
+  filter: drop-shadow(0 6px 14px color-mix(in srgb, var(--accent-color), transparent 55%));
+}
+
+.about .content-wrapper .skills-showcase .skill-logo-card .icon-light {
+  color: #f8fafc;
+}
+
+.about .content-wrapper .skills-showcase .skill-logo-card span {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--heading-color);
+  letter-spacing: 0.3px;
+  text-align: center;
+}
+
+@keyframes skillFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
 @media (max-width: 992px) {
   .about .profile-card {
     position: static;
